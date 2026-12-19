@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>The Signpost — New Scales to Play With</title>
+    <style>
+      /* Phone tap targets: at least 32px tall. */
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      /* The phone host's bottom bar covers the end of the page; it reports its
+         height as --bottom-padding, and on iPhone as the bottom safe-area inset. */
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      /* The Signpost — palette B from The Exact Seventh:
+         cream #FFF1E0, deep teal #0C4F4A, coral #F65E4D, amber #FFC24B.
+         Fully self-contained: no external fonts, scripts, or images,
+         so this file can be uploaded to any hosting as-is. */
+      :root {
+        --cream: #fff1e0;
+        --board: #fffaf2;
+        --teal: #0c4f4a;
+        --teal-soft: #2e6f69;
+        --coral: #f65e4d;
+        --amber: #ffc24b;
+        --ink: #22332f;
+        --ink-soft: #5a6b66;
+        --shadow: rgba(12, 79, 74, 0.14);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+        line-height: 1.55;
+      }
+      main {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 3.25rem 1.25rem 4rem;
+      }
+
+      /* ---------- Header ---------- */
+      header { text-align: center; margin-bottom: 3rem; }
+      .kicker {
+        margin: 0 0 0.6rem;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--coral);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 9vw, 4rem);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--teal);
+        line-height: 1.05;
+      }
+      .rule {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        margin: 1.35rem auto 1.25rem;
+      }
+      .rule::before, .rule::after {
+        content: "";
+        height: 3px;
+        width: 4.5rem;
+        border-radius: 2px;
+        background: var(--amber);
+      }
+      .rule .dot {
+        width: 11px; height: 11px;
+        border-radius: 50%;
+        background: var(--coral);
+      }
+      .subtitle {
+        margin: 0 auto;
+        max-width: 30rem;
+        font-size: 1.12rem;
+        font-style: italic;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- Groups ---------- */
+      section { margin-bottom: 2.75rem; }
+      h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 0.7rem;
+        margin: 0 0 1.1rem;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--teal);
+      }
+      h2::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        border-radius: 1px;
+        background: linear-gradient(to right, var(--amber), transparent);
+        transform: translateY(-0.28em);
+      }
+
+      /* ---------- Sign boards ---------- */
+      .boards {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.85rem;
+      }
+      .board {
+        position: relative;
+        display: block;
+        min-height: 44px;
+        padding: 1.05rem 3.4rem 1rem 1.35rem;
+        background: var(--board);
+        border: 1px solid rgba(12, 79, 74, 0.14);
+        border-left: 9px solid var(--teal);
+        border-radius: 4px 14px 14px 4px;
+        box-shadow: 0 2px 6px var(--shadow);
+        color: inherit;
+        text-decoration: none;
+        transition: transform 160ms ease, box-shadow 160ms ease, border-left-color 160ms ease;
+      }
+      .board:hover, .board:focus-visible {
+        transform: translateX(5px);
+        border-left-color: var(--coral);
+        box-shadow: 0 5px 16px var(--shadow);
+        outline: none;
+      }
+      .board:focus-visible { box-shadow: 0 0 0 3px var(--amber), 0 5px 16px var(--shadow); }
+      .board .name {
+        display: block;
+        font-size: 1.28rem;
+        font-weight: 700;
+        color: var(--teal);
+        line-height: 1.25;
+      }
+      .board .desc {
+        display: block;
+        margin-top: 0.22rem;
+        font-size: 1rem;
+        color: var(--ink);
+      }
+      .board .addr {
+        display: block;
+        margin-top: 0.5rem;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.02em;
+        color: var(--teal-soft);
+      }
+      .board .arrow {
+        position: absolute;
+        top: 50%;
+        right: 1.15rem;
+        transform: translateY(-50%);
+        font-size: 1.5rem;
+        line-height: 1;
+        color: var(--coral);
+        transition: transform 160ms ease;
+      }
+      .board:hover .arrow, .board:focus-visible .arrow {
+        transform: translateY(-50%) translateX(4px);
+      }
+
+      footer {
+        margin-top: 3.5rem;
+        text-align: center;
+        font-style: italic;
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+      }
+      footer .post {
+        display: block;
+        width: 3px;
+        height: 2.4rem;
+        margin: 0 auto 0.9rem;
+        border-radius: 2px;
+        background: linear-gradient(to bottom, var(--amber), var(--teal));
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .board, .board .arrow { transition: none; }
+        .board:hover, .board:focus-visible { transform: none; }
+        .board:hover .arrow, .board:focus-visible .arrow { transform: translateY(-50%); }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="kicker">New Scales to Play With</p>
+        <h1>The Signpost</h1>
+        <div class="rule" aria-hidden="true"><span class="dot"></span></div>
+        <p class="subtitle">Instruments and calculators for playing with new scales. Pick a direction and go make some music.</p>
+      </header>
+
+      <section aria-labelledby="play">
+        <h2 id="play">Play a scale</h2>
+        <ul class="boards">
+          <li>
+            <a class="board" href="https://explorer6.egs3.dev/" target="_blank" rel="noopener">
+              <span class="name">Explorer 6</span>
+              <span class="desc">A tunable QWERTY keyboard for any scale in the universe.</span>
+              <span class="addr">explorer6.egs3.dev</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://chords7.egs3.dev/" target="_blank" rel="noopener">
+              <span class="name">Chords 7</span>
+              <span class="desc">A palette of chords in four rows to play and record — all of Explorer 6, plus a chord keyboard.</span>
+              <span class="addr">chords7.egs3.dev</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://composer.egs3.dev/" target="_blank" rel="noopener">
+              <span class="name">Composer</span>
+              <span class="desc">Play and record a phrase, harmonize it, and export it to MIDI or MusicXML.</span>
+              <span class="addr">composer.egs3.dev</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="work">
+        <h2 id="work">Work it out</h2>
+        <ul class="boards">
+          <li>
+            <a class="board" href="https://chart.egs3.dev/" target="_blank" rel="noopener">
+              <span class="name">Chart</span>
+              <span class="desc">Intrinsic and standard intervals side by side, for building harmony by hand in a DAW.</span>
+              <span class="addr">chart.egs3.dev</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://mos2.egs3.dev/" target="_blank" rel="noopener">
+              <span class="name">MOS 2</span>
+              <span class="desc">Moments of symmetry and mode stretching.</span>
+              <span class="addr">mos2.egs3.dev</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://modes.ruidoso.pictures/" target="_blank" rel="noopener">
+              <span class="name">Modes</span>
+              <span class="desc">A calculator for building unusual scales by step pattern.</span>
+              <span class="addr">modes.ruidoso.pictures</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://tempo.egs3.dev/" target="_blank" rel="noopener">
+              <span class="name">Tempo</span>
+              <span class="desc">A calculator for scaling recorded tracks.</span>
+              <span class="addr">tempo.egs3.dev</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://7hole.ruidoso.pictures/" target="_blank" rel="noopener">
+              <span class="name">7-Hole</span>
+              <span class="desc">A tone-hole calculator for flute makers.</span>
+              <span class="addr">7hole.ruidoso.pictures</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="hear">
+        <h2 id="hear">Hear it in other voices</h2>
+        <ul class="boards">
+          <li>
+            <a class="board" href="https://simplesynth.ruidoso.pictures/" target="_blank" rel="noopener">
+              <span class="name">Simple Synth</span>
+              <span class="desc">A sawtooth synth.</span>
+              <span class="addr">simplesynth.ruidoso.pictures</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://synthsine.ruidoso.pictures/" target="_blank" rel="noopener">
+              <span class="name">Sine Synth</span>
+              <span class="desc">A sine synth.</span>
+              <span class="addr">synthsine.ruidoso.pictures</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://synthsquare.ruidoso.pictures/" target="_blank" rel="noopener">
+              <span class="name">Square Synth</span>
+              <span class="desc">A square synth.</span>
+              <span class="addr">synthsquare.ruidoso.pictures</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://synthtriangle.ruidoso.pictures/" target="_blank" rel="noopener">
+              <span class="name">Triangle Synth</span>
+              <span class="desc">A triangle synth.</span>
+              <span class="addr">synthtriangle.ruidoso.pictures</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="board" href="https://3to11.ruidoso.pictures/" target="_blank" rel="noopener">
+              <span class="name">3 to 11</span>
+              <span class="desc">A synth tuned to the lower equal temperaments.</span>
+              <span class="addr">3to11.ruidoso.pictures</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!--
+        Empty link container — template for the next destination.
+        To add a sign board: copy this whole block, paste it inside the
+        <ul class="boards"> list of the group it belongs to, remove the
+        comment markers, then fill in the href, name, description, and
+        bare address.
+
+        <li>
+          <a class="board" href="" target="_blank" rel="noopener">
+            <span class="name"></span>
+            <span class="desc"></span>
+            <span class="addr"></span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      -->
+
+      <footer>
+        <span class="post" aria-hidden="true"></span>
+        Every road here leads somewhere playable.
+      </footer>
+    </main>
+  </body>
+</html>
