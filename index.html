@@ -12,6 +12,8 @@
       /* The phone host's bottom bar covers the end of the page; it reports its
          height as --bottom-padding, and on iPhone as the bottom safe-area inset. */
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      .edsnavbar-embed { display: block; width: 100%; height: 340px; border: 0; }
+      @media (max-width: 600px) { .edsnavbar-embed { height: 560px; } }
     </style>
     <style>
       /* The Signpost — palette B from The Exact Seventh:
@@ -357,5 +359,6 @@
         Every road here leads somewhere playable.
       </footer>
     </main>
+    <iframe class="edsnavbar-embed" src="https://edsnavbar.ruidoso.pictures/" title="Ed's links footer" loading="lazy"></iframe>
   </body>
 </html>
